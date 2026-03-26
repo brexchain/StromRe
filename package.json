@@ -1,0 +1,14 @@
+{
+  "name": "strom-re",
+  "version": "1.0.0",
+  "description": "StromRe - Energie-Ersparnis Landing Page",
+  "private": true,
+  "scripts": {
+    "build": "echo 'Static HTML project - no build required'",
+    "lint": "echo 'No linter configured'",
+    "test": "echo 'No tests configured'"
+  },
+  "dependencies": {
+    "@vercel/analytics": "^1.1.1"
+  }
+}
