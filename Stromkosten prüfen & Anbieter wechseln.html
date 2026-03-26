@@ -1,0 +1,154 @@
+
+<!-- saved from url=(0045)file:///C:/Users/petar/Downloads/welding.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>```html
+
+
+
+  
+  <title>Stromkosten prüfen &amp; Anbieter wechseln</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f7fb;
+      color: #1e293b;
+    }
+    .container {
+      max-width: 900px;
+      margin: auto;
+      padding: 40px 20px;
+    }
+    h1 {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+    .sub {
+      font-size: 18px;
+      color: #555;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      margin-top: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #2563eb;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #1d4ed8;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #eef2ff;
+      border-radius: 8px;
+    }
+    .save {
+      color: #16a34a;
+      font-weight: bold;
+    }
+    .trust {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-size: 14px;
+      color: #555;
+    }
+    .cta-box {
+      background: #e0f2fe;
+      padding: 20px;
+      border-radius: 12px;
+      margin-top: 30px;
+      text-align: center;
+    }
+  </style>
+
+
+
+<div class="container">
+
+  <h1>Stromkosten prüfen &amp; einfach wechseln</h1>
+  <p class="sub">Viele Haushalte in Österreich zahlen unnötig zu viel. Prüfe kostenlos, ob du sparen kannst.</p>
+
+  <div class="card">
+    <h2>⚡ Schnell-Check</h2>
+    <label>Jahresverbrauch (kWh)</label>
+    <input type="number" id="consumption" value="3500">
+
+    <button onclick="check()">Kosten vergleichen</button>
+
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Unser Service</h2>
+    <p>✔ Wir finden einen günstigeren Anbieter für dich</p>
+    <p>✔ Wir übernehmen den kompletten Wechsel</p>
+    <p>✔ Keine Unterbrechung der Stromversorgung</p>
+    <p>✔ 100% kostenlos &amp; unverbindlich</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>👉 Wechsel bequem erledigen lassen</h2>
+    <p>Trage deine Daten ein – wir kümmern uns um den Rest.</p>
+  </div>
+
+  <div class="card">
+    <input placeholder="Name">
+    <input placeholder="E-Mail">
+    <input placeholder="Telefon">
+
+    <button>Jetzt kostenlos wechseln</button>
+  </div>
+
+  <div class="trust">
+    <div>🔒 DSGVO-konform</div>
+    <div>⚡ Kein Risiko</div>
+    <div>🇦🇹 Für Österreich optimiert</div>
+  </div>
+
+</div>
+
+<script>
+function check() {
+  const consumption = document.getElementById("consumption").value;
+  const currentPrice = 0.28;
+  const betterPrice = 0.23;
+
+  const current = consumption * currentPrice;
+  const better = consumption * betterPrice;
+  const savings = current - better;
+
+  document.getElementById("result").innerHTML = `
+    <div class="result">
+      Aktuelle Kosten (geschätzt): <b>${current.toFixed(0)} € / Jahr</b><br>
+      Günstiger Tarif: <b>${better.toFixed(0)} € / Jahr</b><br><br>
+      Mögliche Ersparnis: <span class="save">${savings.toFixed(0)} € jährlich</span><br><br>
+      👉 Wir können den Wechsel für dich übernehmen.
+    </div>
+  `;
+}
+</script>
+
+
+
+```
+</body></html>

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TESLA MASTERPIECE — StromRe Edition</title>
+    <meta name="description" content="Erlebe die Zukunft der Energie mit der StromRe Tesla Edition. Ein interaktives HUD für maximale Effizienz.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Tesla Masterpiece — Energy Freedom">
+    <meta property="og:description" content="Das ultimative Energie-Dashboard für Privat & Gewerbe. Optimiert, Sicher, Tesla-inspiriert.">
+    <meta property="og:image" content="background-image.png">
+    
+    <link rel="stylesheet" href="tesla-masterpiece.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="is-loading">
+
+    <div class="lightning-strike"></div>
+    
+    <!-- Background Canvas -->
+    <div class="main-canvas" style="background-image: url('background-image.png');">
+        
+        <!-- Navbar Overlay -->
+        <nav class="hud-nav">
+            <div class="logo">StromRe</div>
+            <div class="nav-links">
+                <button class="hud-btn" onclick="openHUD('home')">Home</button>
+                <button class="hud-btn" onclick="openHUD('about')">Über uns</button>
+                <button class="hud-btn" onclick="openHUD('tarifs')">Tarife</button>
+                <button class="hud-btn" onclick="openHUD('tech')">Technologie</button>
+                <button class="hud-btn" onclick="openHUD('contact')">Kontakt</button>
+            </div>
+            <button class="hud-btn btn-cta" onclick="openHUD('login')">Anmelden</button>
+        </nav>
+
+        <!-- Bottom HUD Bar (Mobile-First Master Controller) -->
+        <div class="bottom-hud-bar">
+            <!-- Vertical Brutalist Nav (Left Side) -->
+        <div class="brutalist-nav">
+            <button class="nav-item" onclick="openHUD('home')">SYSTEM</button>
+            <button class="nav-item" onclick="openHUD('about')">ENERGY</button>
+            <button class="nav-item" onclick="openHUD('tarifs')">TARIFFS</button>
+            <button class="nav-item" onclick="openHUD('contact')">NODE</button>
+        </div>
+
+        <!-- Master Power Lever (Large Industrial Interface) -->
+        <div class="master-control-zone">
+            <div class="steampunk-lever-container reveal" onclick="pullMasterLever()">
+                <div class="wood-grain"></div>
+                <div class="lever-track">
+                    <div class="lever-handle" id="master-lever">
+                        <div class="handle-copper"></div>
+                        <div class="handle-ivory"></div>
+                    </div>
+                </div>
+                <div class="info-card reveal no-mobile">
+                    <div class="icon-pulse pink"></div>
+                    <div>
+                        <h3>Grüne Energie</h3>
+                        <p>100% Regenerativ</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Centered Message -->
+        <div class="hero-overlay">
+            <h1 class="glitch" data-text="Bessere Energie.">Bessere Energie.</h1>
+            <h2 class="neon-text">STOP WASTING MONEY.</h2>
+        </div>
+
+        <!-- Floating Brutalist Dashboard (No Cards, Just Data) -->
+        <div class="brutalist-dashboard reveal">
+            <div class="data-point">
+                <span class="label">LOCATION</span>
+                <input type="text" value="585S680" class="minimal-input">
+            </div>
+            <div class="data-point">
+                <span class="label">OUTPUT</span>
+                <div class="dynamic-value" id="saving-val">38% REDUCTION</div>
+            </div>
+            <div class="minimal-graph">
+                <svg viewBox="0 0 400 100">
+                    <path id="graph-path" d="" fill="none" stroke="var(--neon-cyan)" stroke-width="2" />
+                </svg>
+            </div>
+        </div>
+
+        <!-- NEW: Grid Section (from user screenshot) -->
+        <div class="masterpiece-grid-section">
+            <div class="grid-header reveal">
+                <h2>Bessere Energie</h2>
+                <div class="grid-nav">
+                    <button class="nav-arrow" onclick="scrollGrid('left')"><i data-lucide="chevron-left"></i></button>
+                    <button class="nav-arrow" onclick="scrollGrid('right')"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div class="feature-grid reveal" id="master-grid">
+                <div class="grid-card">
+                    <div class="card-icon"><i data-lucide="refresh-cw"></i></div>
+                    <div class="card-text">
+                        <h3>Automatische Optimierung</h3>
+                        <p>Algorithmische Überwachung Ihrer Tarife in Echtzeit.</p>
+                    </div>
+                </div>
+                <div class="grid-card">
+                    <div class="card-icon"><i data-lucide="zap"></i></div>
+                    <div class="card-text">
+                        <h3>Echtzeit-Daten</h3>
+                        <p>Ihre Verbrauchsdaten direkt auf Ihr Dashboard.</p>
+                    </div>
+                </div>
+                <div class="grid-card">
+                    <div class="card-icon"><i data-lucide="leaf"></i></div>
+                    <div class="card-text">
+                        <h3>Grüne Energie</h3>
+                        <p>Klimaneutrale Tarife für eine saubere Zukunft.</p>
+                    </div>
+                </div>
+                <div class="grid-card">
+                    <div class="card-icon"><i data-lucide="hourglass"></i></div>
+                    <div class="card-text">
+                        <h3>Zukunftssicher</h3>
+                        <p>Immer die besten Konditionen, auch in 10 Jahren.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid-footer">
+                <h2 class="contact-header">Contact</h2>
+            </div>
+        </div>
+
+        <!-- HUD Popups Container -->
+        <div id="hud-popup-overlay" class="popup-overlay">
+            <div class="popup-card">
+                <button class="close-btn" onclick="closeHUD()">&times;</button>
+                <div id="popup-content"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="tesla-masterpiece.js"></script>
+</body>
+</html>

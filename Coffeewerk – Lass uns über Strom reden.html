@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<!-- saved from url=(0050)file:///C:/Users/petar/Downloads/welding.html#chat -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>Coffeewerk – Lass uns über Strom reden</title>
+  <meta name="description" content="Ghostly Tesla im Coffeewerk Bar – sprich mit einer KI im Geist von Tesla über Strom, Energie und deine Stromrechnung.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <style>
+    :root {
+      --bg: #050509;
+      --glass: rgba(255,255,255,0.06);
+      --accent: #f4b36a;
+      --accent-soft: #ffe4bd;
+      --text-main: #141414;
+      --text-light: #ffffff;
+      --muted: #f1eee8;
+      --radius: 18px;
+      --shadow: 0 24px 60px rgba(0,0,0,0.6);
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-head: "Georgia", "Times New Roman", serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: var(--font-main);
+      background: var(--bg);
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1200px;
+      margin: 18px;
+      border-radius: 26px;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    header {
+      position: relative;
+      min-height: 72vh;
+      color: var(--text-main);
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+
+    .hero-image {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: url("ghostly_tesla_at_coffeewerk_bar.jpg") center/cover no-repeat;
+      filter: saturate(1.05);
+      transform: scale(1.03);
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 15% 20%, rgba(255,255,255,0.0) 0, rgba(255,255,255,0.2) 32%, transparent 60%),
+                  linear-gradient(to right, rgba(255,255,255,0.88), rgba(255,255,255,0.15) 55%, transparent 90%);
+      pointer-events: none;
+    }
+
+    .hero-left {
+      padding: 40px 42px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: linear-gradient(135deg, #ffffff 0, #f5efe7 65%, rgba(255,255,255,0.6));
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin-bottom: 24px;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .logo-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #000;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    nav a {
+      margin-left: 18px;
+      text-decoration: none;
+      color: #333333;
+      position: relative;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      background: #333;
+      transition: width .2s ease;
+    }
+
+    nav a:hover::after { width: 100%; }
+
+    .hero-copy h1 {
+      font-family: var(--font-head);
+      font-size: 40px;
+      line-height: 1.05;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .hero-copy h1 span {
+      display: block;
+    }
+
+    .hero-tagline {
+      font-size: 17px;
+      margin-bottom: 18px;
+      color: #4b4033;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: #7b6c5a;
+      max-width: 420px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all .22s ease;
+    }
+
+    .btn-primary {
+      background: #f4b36a;
+      border-color: #f2a352;
+      color: #3b2510;
+      box-shadow: 0 14px 30px rgba(244,179,106,0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(244,179,106,0.65);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: #c9bfb2;
+      color: #4b4033;
+    }
+
+    .btn-ghost:hover {
+      border-color: #4b4033;
+      background: rgba(255,255,255,0.7);
+    }
+
+    .hero-meta {
+      font-size: 12px;
+      color: #8a7b68;
+    }
+
+    .hero-meta strong { color: #4b4033; }
+
+    /* Chat teaser card on the right */
+    .hero-right-inner {
+      position: relative;
+      padding: 28px 26px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+    }
+
+    .chat-card {
+      position: relative;
+      z-index: 1;
+      max-width: 320px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 16px 18px 16px;
+      background: rgba(7,8,15,0.84);
+      color: var(--text-light);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 48px rgba(0,0,0,0.85);
+      border: 1px solid rgba(255,255,255,0.24);
+    }
+
+    .chat-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 12px;
+      opacity: .9;
+    }
+
+    .chat-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #7cf27c;
+      margin-right: 6px;
+    }
+
+    .chat-badges span {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+      margin-left: 4px;
+      font-size: 11px;
+    }
+
+    .chat-bubble {
+      border-radius: 16px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 13px;
+      max-width: 100%;
+    }
+
+    .chat-bubble.tesla {
+      background: rgba(255,255,255,0.06);
+    }
+
+    .chat-bubble.ai {
+      background: #f4b36a;
+      color: #2b1607;
+      align-self: flex-end;
+      margin-left: auto;
+    }
+
+    .chat-input {
+      margin-top: 10px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-input input {
+      flex: 1;
+      border-radius: 999px;
+      border: none;
+      padding: 7px 12px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .chat-input button {
+      border-radius: 999px;
+      border: none;
+      padding: 7px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      background: #f4b36a;
+    }
+
+    /* Section: Strom & Story */
+    .section {
+      padding: 32px 40px 26px;
+      background: #f7f3ed;
+      border-top: 1px solid #e2d7c8;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    .section h2 {
+      font-family: var(--font-head);
+      font-size: 22px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      margin-bottom: 12px;
+      color: #3f3324;
+    }
+
+    .section p {
+      font-size: 14px;
+      color: #6b5c49;
+      margin-bottom: 10px;
+    }
+
+    .pill-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill-list li {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid #d8cbb9;
+      font-size: 12px;
+    }
+
+    .story-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 16px 18px 14px;
+      border: 1px solid #e1d5c5;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.08);
+      font-size: 13px;
+      color: #5e4f3a;
+    }
+
+    .story-card strong {
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #a58755;
+    }
+
+    /* Footer */
+    footer {
+      padding: 14px 40px 16px;
+      border-top: 1px solid #ded2c2;
+      background: #f9f4ee;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #7a6a55;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    footer a {
+      color: #4b4033;
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 900px) {
+      header {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .hero-image {
+        order: -1;
+        min-height: 260px;
+      }
+      .hero-overlay {
+        background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent 55%);
+      }
+      .hero-left {
+        padding: 26px 22px 22px;
+      }
+      .section {
+        padding: 24px 22px 20px;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      footer {
+        padding: 12px 22px 14px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero-copy h1 { font-size: 32px; }
+      .hero-tagline { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div class="hero-left">
+        <div>
+          <div class="top-nav">
+            <div class="logo">
+              <span class="logo-mark">C</span>
+              <span>COFFEEWERK</span>
+            </div>
+            <nav>
+              <a href="file:///C:/Users/petar/Downloads/welding.html#menu">Menu</a>
+              <a href="file:///C:/Users/petar/Downloads/welding.html#strom">Strom</a>
+              <a href="file:///C:/Users/petar/Downloads/welding.html#tesla">Teslas Besuch</a>
+              <a href="file:///C:/Users/petar/Downloads/welding.html#chat">Chat mit Tesla</a>
+            </nav>
+          </div>
+
+          <section class="hero-copy">
+            <h1>
+              <span>Ghostly Tesla</span>
+              <span>im Coffeewerk Bar</span>
+            </h1>
+            <p class="hero-tagline">
+              Lass uns über Strom reden – mit dem Erfindergeist Tesla, der zusammen mit einer KI in deinem Lieblingscafé auftaucht.
+            </p>
+            <p class="hero-sub">
+              Du bringst deine Fragen zu Energie, Stromrechnung oder Technik. Tesla bringt Neugier, Blitzideen und ein wenig Kaffeeduft aus einer anderen Zeit.
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="file:///C:/Users/petar/Downloads/welding.html#chat" class="btn btn-primary">Starte das Strom‑Gespräch</a>
+              <a href="file:///C:/Users/petar/Downloads/welding.html#strom" class="btn btn-ghost">Mehr über das Konzept</a>
+            </div>
+
+            <p class="hero-meta">
+              <strong>Live‑Experiment:</strong> Du chattest mit einer KI, die wie Tesla denkt – direkt im Coffeewerk oder online von überall.
+            </p>
+          </section>
+        </div>
+      </div>
+
+      <div class="hero-image">
+        <div class="hero-overlay"></div>
+
+        <div class="hero-right-inner" id="chat">
+          <aside class="chat-card" aria-label="Chat mit Teslas Geist">
+            <div class="chat-card-header">
+              <div>
+                <span class="chat-dot"></span>
+                Tesla ist online
+              </div>
+              <div class="chat-badges">
+                <span>Erfindergeist</span>
+                <span>AI Companion</span>
+              </div>
+            </div>
+
+            <div class="chat-bubble tesla">
+              „Erzähl mir von deinem Strom – dann erzähle ich dir, was möglich wäre.“
+            </div>
+            <div class="chat-bubble ai">
+              Frag mich alles zu Strom sparen, Energie‑Mythen oder einfach zur Geschichte von Tesla.
+            </div>
+
+            <div class="chat-input">
+              <input type="text" placeholder="Frag Tesla &amp; die KI z.B.: Wie optimiere ich meinen Stromvertrag?">
+              <button>Senden</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </header>
+
+    <section class="section" id="strom">
+      <div>
+        <h2>Lass uns über Strom reden</h2>
+        <p>
+          Im Coffeewerk Bar wird aus „nur Kaffee holen“ ein spielerisches Gespräch über Energie. Du scannst einen QR‑Code, landest hier und chattest mit einer KI im Geist von Tesla – über alles, was mit Strom zu tun hat.
+        </p>
+        <p>
+          Kein Fachchinesisch, kein Verkauf. Nur klare Antworten, verrückte Ideen und kleine Aha‑Momente, die du mit in deinen Alltag oder dein Business nimmst.
+        </p>
+        <ul class="pill-list">
+          <li>Stromrechnung verstehen</li>
+          <li>Tipps zum Energiesparen</li>
+          <li>Fragen zu E‑Mobilität</li>
+          <li>Tesla‑Geschichten aus der Vergangenheit</li>
+        </ul>
+      </div>
+
+      <aside class="story-card" id="tesla">
+        <strong>Teslas Besuch im Coffeewerk</strong>
+        <p style="margin-top:8px;">
+          Stell dir vor, Tesla würde heute einen Flat White bestellen. Welche Fragen hätte er an unsere Stromwelt – und welche hättest du an ihn? Genau da setzt dieses Projekt an.
+        </p>
+        <p>
+          Gemeinsam mit einer modernen KI antwortet der „Ghostly Tesla“ auf deine Fragen, schlägt Strom‑Experimente für Zuhause vor und hinterlässt dir eine kleine Notiz per E‑Mail, wenn du möchtest.
+        </p>
+      </aside>
+    </section>
+
+    <footer>
+      <div>
+        © <span id="year">2026</span> Coffeewerk · Ein spielerisches Energie‑Projekt mit dem Geist von Tesla.
+      </div>
+      <div>
+        Besuch im echten Coffeewerk Bar oder online ·
+        <a href="file:///C:/Users/petar/Downloads/welding.html#chat">Chat jetzt starten</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+
+</body></html>

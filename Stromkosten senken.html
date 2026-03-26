@@ -1,0 +1,187 @@
+
+<!-- saved from url=(0045)file:///C:/Users/petar/Downloads/welding.html -->
+<html lang="de"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>```html
+
+
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stromkosten senken</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f7fb;
+}
+
+/* HERO */
+.hero {
+  height: 90vh;
+  background: url('tesla.jpg') center/cover no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.overlay {
+  background: rgba(0,0,0,0.6);
+  position: absolute;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-content {
+  position: relative;
+  color: white;
+  text-align: center;
+  max-width: 700px;
+  padding: 20px;
+}
+
+.hero h1 {
+  font-size: 42px;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+.hero button {
+  margin-top: 20px;
+  padding: 15px 25px;
+  font-size: 18px;
+  border: none;
+  background: #22c55e;
+  color: black;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* SECTIONS */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 40px 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  margin-top: 20px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+}
+
+button.main {
+  width: 100%;
+  padding: 14px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  margin-top: 10px;
+  border-radius: 8px;
+}
+
+.result {
+  margin-top: 20px;
+  background: #eef2ff;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.save {
+  color: green;
+  font-weight: bold;
+}
+
+/* IMAGE SECTION */
+.image-section {
+  background: url('tesla2.jpg') center/cover no-repeat;
+  height: 400px;
+  margin-top: 40px;
+}
+</style>
+
+
+
+
+<!-- HERO -->
+<div class="hero">
+  <div class="overlay"></div>
+  <div class="hero-content">
+    <h1>Du zahlst wahrscheinlich zu viel für Strom</h1>
+    <p>Wir finden den besten Tarif und übernehmen den kompletten Wechsel für dich.</p>
+    <button onclick="scrollToCalc()">Jetzt kostenlos prüfen</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="container" id="calc">
+
+  <div class="card">
+    <h2>⚡ Stromkosten-Check</h2>
+    <input type="number" id="consumption" value="3500">
+    <button class="main" onclick="check()">Kosten berechnen</button>
+
+    <div id="result"></div>
+  </div>
+
+  <div class="card">
+    <h2>💡 Warum wechseln?</h2>
+    <p>✔ Viele Tarife sind unnötig teuer</p>
+    <p>✔ Wechsel dauert nur wenige Minuten</p>
+    <p>✔ Keine Unterbrechung deiner Versorgung</p>
+    <p>✔ Wir übernehmen alles für dich</p>
+  </div>
+
+</div>
+
+<!-- IMAGE TRUST SECTION -->
+<div class="image-section"></div>
+
+<!-- FORM -->
+<div class="container">
+  <div class="card">
+    <h2>🚀 Wechsel starten</h2>
+    <input placeholder="Name">
+    <input placeholder="E-Mail">
+    <input placeholder="Telefon">
+    <button class="main">Kostenlos wechseln lassen</button>
+  </div>
+</div>
+
+<script>
+function scrollToCalc() {
+  document.getElementById("calc").scrollIntoView({ behavior: "smooth" });
+}
+
+function check() {
+  const consumption = document.getElementById("consumption").value;
+  const current = consumption * 0.28;
+  const better = consumption * 0.23;
+  const save = current - better;
+
+  document.getElementById("result").innerHTML = `
+    <div class="result">
+      Aktuell: <b>${current.toFixed(0)} €</b><br>
+      Besser: <b>${better.toFixed(0)} €</b><br><br>
+      Ersparnis: <span class="save">${save.toFixed(0)} € / Jahr</span><br><br>
+      👉 Wir übernehmen den Wechsel für dich
+    </div>
+  `;
+}
+</script>
+
+
+
+```
+</body></html>

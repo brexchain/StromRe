@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>THE ENERGY VOID | StromRe Masterpiece</title>
+    <meta name="description" content="Hören Sie auf, Ihrem Stromanbieter Geld zu schenken. StromRe findet, wechselt und überwacht Ihren Tarif vollautomatisch – bis zu 800€ Ersparnis pro Jahr.">
+    <meta name="keywords" content="Strompreis, Strom sparen, Tarifwechsel, Österreich, StromRe, Energie-Ersparnis">
+    <meta property="og:title" content="Smarte Energie-Ersparnis | StromRe">
+    <meta property="og:description" content="Automatische Tarifoptimierung für Haushalte und Gewerbe. Jetzt Ersparnis in 10 Sekunden berechnen.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="https://raw.githubusercontent.com/username/repo/main/og-image.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@400;700&family=Space+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --neon-blue: #00d4ff;
+            --neon-lava: #ff4d00;
+            --neon-emerald: #00ff88;
+            --void-bg: #030406;
+            --void-txt: #fff;
+            --interaction-txt: #fff;
+            --transition-impact: 0.15s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        body.light-mode {
+            --void-bg: #d8d8df;
+            --void-txt: #030406;
+            --interaction-txt: #000;
+            --neon-blue: #0033cc;
+            --neon-lava: #cc2200;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+        body {
+            background: var(--void-bg);
+            color: var(--void-txt);
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            transition: background 0.5s ease;
+        }
+
+        .void-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at var(--mx) var(--my), rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .mode-toggle {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            z-index: 5000;
+            background: var(--void-txt);
+            color: var(--void-bg);
+            padding: 10px 20px;
+            font-family: 'Syncopate';
+            font-size: 10px;
+            font-weight: 900;
+            border: none;
+            cursor: pointer;
+            transition: var(--transition-impact);
+        }
+
+        h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(40px, 12vw, 180px);
+            font-weight: 700;
+            line-height: 0.8;
+            letter-spacing: -10px;
+            text-transform: uppercase;
+            padding: 100px 5%;
+            mix-blend-mode: difference;
+        }
+
+        .outline-text {
+            -webkit-text-stroke: 1px var(--void-txt);
+            color: transparent;
+            opacity: 0.3;
+        }
+
+        .void-hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            position: relative;
+        }
+
+        .data-stream {
+            position: absolute;
+            top: 20%;
+            right: 5%;
+            font-family: 'Syncopate';
+            font-size: 10px;
+            letter-spacing: 5px;
+            color: var(--neon-blue);
+            writing-mode: vertical-rl;
+            opacity: 0.5;
+        }
+
+        .interaction-zone {
+            padding: 150px 5%;
+            position: relative;
+        }
+
+        .input-portal {
+            font-size: clamp(32px, 8vw, 82px);
+            background: none;
+            border: none;
+            border-bottom: 4px solid var(--void-txt);
+            color: var(--void-txt);
+            width: 100%;
+            font-family: 'Syncopate';
+            font-weight: 900;
+            outline: none;
+            margin-bottom: 50px;
+            transition: var(--transition-impact);
+        }
+
+        .input-portal:focus {
+            border-bottom-color: var(--neon-lava);
+            color: var(--neon-lava);
+        }
+
+        .value-surge {
+            font-size: clamp(60px, 15vw, 220px);
+            font-weight: 900;
+            font-family: 'Syncopate';
+            line-height: 1;
+            margin-bottom: 20px;
+            color: var(--neon-emerald);
+            text-shadow: 0 0 50px rgba(0, 255, 136, 0.2);
+        }
+
+        .mode-toggle {
+            position: fixed;
+            top: 60px; right: 20px;
+            z-index: 1000;
+            background: transparent;
+            color: var(--void-txt);
+            border: 1px solid var(--void-txt);
+            padding: 10px 20px;
+            cursor: pointer;
+            font-family: 'Syncopate';
+            font-size: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        /* 📈 MARKET TICKER (TOP BAR) */
+        .market-ticker {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: 25px;
+            background: #000;
+            z-index: 15000;
+            border-bottom: 1px solid #111;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Space Grotesk';
+            font-size: 10px;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .ticker-scroll {
+            display: inline-block;
+            animation: ticker 30s linear infinite;
+            padding-left: 100%;
+        }
+
+        .ticker-item {
+            display: inline-block;
+            margin-right: 50px;
+            color: #666;
+        }
+
+        .ticker-item b { font-family: 'Syncopate'; color: var(--void-txt); }
+        .ticker-item .up { color: var(--neon-emerald); }
+        .ticker-item .down { color: var(--neon-lava); }
+
+        @keyframes ticker {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .scanner-trigger {
+            position: relative;
+            padding: 60px;
+            background: rgba(128,128,128,0.05);
+            border: 1px solid var(--void-txt);
+            opacity: 0.8;
+            text-align: center;
+            overflow: hidden;
+            transition: var(--transition-impact);
+            margin-top: 50px;
+        }
+
+        .scanner-trigger:hover {
+            border-color: var(--neon-blue);
+            background: rgba(0, 212, 255, 0.05);
+        }
+
+        .scan-beam {
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 5px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 20px var(--neon-blue);
+            z-index: 10;
+        }
+
+        .scan-active .scan-beam {
+            animation: beam 1.5s infinite;
+        }
+
+        @keyframes beam {
+            0% { top: 0; }
+            50% { top: 100%; }
+            100% { top: 0; }
+        }
+
+        .onboarding-void {
+            padding: 150px 5%;
+            background: var(--void-bg);
+            border-top: 1px solid var(--void-txt);
+        }
+
+        .chat-line {
+            font-size: clamp(24px, 5vw, 42px);
+            margin-bottom: 30px;
+            opacity: 0;
+            font-family: 'Syncopate';
+            font-weight: 900;
+            transform: translateY(20px);
+            transition: var(--transition-impact);
+        }
+
+        .chat-line.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .btn-void {
+            background: transparent;
+            color: var(--void-txt);
+            padding: 30px 60px;
+            font-family: 'Syncopate';
+            font-weight: 900;
+            font-size: 24px;
+            border: 2px solid var(--void-txt);
+            cursor: pointer;
+            transition: var(--transition-impact);
+            margin-top: 50px;
+            width: 100%;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-void:hover {
+            background: var(--neon-lava);
+            color: var(--void-bg);
+            transform: scale(1.02);
+        }
+
+        /* 📋 DOSSIER AUTOPSY */
+        #dossier-portal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 12000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(20px);
+            font-family: 'Syncopate';
+        }
+
+        .dossier-file {
+            width: 80%; max-width: 600px;
+            padding: 50px;
+            border: 2px solid var(--neon-lava);
+            background: #050505;
+            position: relative;
+            box-shadow: 0 0 100px rgba(255, 77, 0, 0.2);
+        }
+
+        .dossier-file h2 { color: var(--neon-lava); letter-spacing: 5px; margin-bottom: 40px; }
+        .dossier-row { margin: 20px 0; border-bottom: 1px solid #111; padding-bottom: 10px; font-size: 14px; color: #fff; }
+        .dossier-row .label { color: #555; }
+        .dossier-row .value { color: #fff; float: right; }
+
+        .verdict-stamp {
+            position: absolute;
+            bottom: 50px; right: 50px;
+            font-size: 42px;
+            color: var(--neon-lava);
+            border: 5px solid var(--neon-lava);
+            padding: 10px 30px;
+            transform: rotate(-15deg);
+            opacity: 0;
+            transition: 0.2s ease;
+        }
+
+        .close-portal {
+            position: absolute;
+            top: 25px; right: 25px;
+            cursor: pointer;
+            color: #fff;
+            font-family: 'Syncopate';
+            font-size: 12px;
+            letter-spacing: 3px;
+            z-index: 25000;
+            transition: var(--transition-impact);
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+        }
+
+        .close-portal:hover { 
+            color: var(--neon-lava); 
+            text-shadow: 0 0 20px var(--neon-lava); 
+            transform: scale(1.1);
+        }
+
+        /* 🎈 BUBBLE RAIN (ARENA 30vh EDITION) */
+        .bubble-rain {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 30vh;
+            pointer-events: none;
+            z-index: 6000;
+            overflow: hidden;
+        }
+
+        /* ⚡ HIGH VOLTAGE CABLE */
+        .energy-cable {
+            position: fixed;
+            top: 30vh; left: 0; width: 100%;
+            height: 4px;
+            background: #111;
+            z-index: 6100;
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+            overflow: hidden;
+        }
+
+        .energy-cable::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 200%; height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--neon-blue), 
+                #fff, 
+                var(--neon-blue), 
+                transparent
+            );
+            background-size: 50% 100%;
+            animation: electric-flow 2s linear infinite;
+        }
+
+        @keyframes electric-flow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50%); }
+        }
+
+        .bubble {
+            position: absolute;
+            border: 2px solid var(--b-color);
+            border-radius: 50%;
+            background: rgba(var(--b-rgb), 0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Syncopate';
+            font-size: 8px;
+            color: var(--b-color);
+            text-align: center;
+            cursor: pointer;
+            pointer-events: all;
+            transition: var(--transition-impact);
+            box-shadow: 0 0 20px rgba(var(--b-rgb), 0.3);
+            animation: fall var(--dur) linear forwards;
+            left: var(--x);
+            width: var(--size);
+            height: var(--size);
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100px); opacity: 0; }
+            10% { opacity: 1; }
+            100% { transform: translateY(calc(30vh - var(--land))) rotate(var(--rot)); opacity: 1; }
+        }
+
+        /* 💡 INDUSTRIAL CIRCUIT BREAKER (TOP-LEFT) */
+        .industrial-switch-plate {
+            position: fixed;
+            top: 20px; left: 20px;
+            z-index: 11000;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border: 2px solid #1a1a1a;
+            box-shadow: 10px 10px 0 #000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            font-family: 'Syncopate';
+            font-size: 10px;
+        }
+
+        .switch-label { color: #444; letter-spacing: 2px; }
+        .switch-label.active { color: var(--neon-blue); text-shadow: 0 0 10px var(--neon-blue); }
+
+        .lever-track {
+            width: 40px; height: 80px;
+            background: #080808;
+            border: 2px solid #222;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .lever-handle {
+            position: absolute;
+            left: 5px; width: 30px; height: 40px;
+            background: linear-gradient(to bottom, #333, #111);
+            border: 1px solid #444;
+            transition: 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            top: 5px; /* ON Position */
+        }
+
+        .lever-handle::after {
+            content: '';
+            position: absolute;
+            top: 15px; left: 5px; width: 20px; height: 10px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+        }
+
+        .lever-track.stopped .lever-handle {
+            top: 35px; /* OFF Position */
+        }
+
+        .lever-track.stopped .lever-handle::after {
+            background: #444;
+            box-shadow: none;
+        }
+
+        .caution-text { font-size: 8px; color: #333; margin-top: 5px; }
+
+        .bubble.landed {
+            animation: none;
+            transform: translateY(calc(30vh - var(--land))) rotate(var(--rot));
+        }
+
+        .bubble.dragging {
+            animation: none;
+            border-color: var(--neon-lava);
+            box-shadow: 0 0 50px var(--neon-lava);
+            z-index: 8000;
+            cursor: grabbing;
+            opacity: 0.9;
+            transform: scale(1.2);
+        }
+
+        /* 🌊 THE VOID POOL (TOP 30%) */
+        .bubble-stack {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: 0px;
+            background: linear-gradient(to bottom, rgba(255, 77, 0, 0.1), transparent);
+            z-index: 5900;
+            transition: 0.3s ease;
+            pointer-events: none;
+        }
+
+        /* 🚨 OVERLOAD TRIGGER */
+        #overload-cta {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 77, 0, 0.9);
+            z-index: 10000;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Syncopate';
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+
+        .shatter-msg {
+            position: fixed;
+            z-index: 7000;
+            font-family: 'Syncopate';
+            font-size: 14px;
+            color: var(--neon-lava);
+            pointer-events: none;
+            text-shadow: 0 0 20px var(--neon-lava);
+            animation: shatter-fade 3s forwards;
+            max-width: 250px;
+        }
+
+        @keyframes shatter-fade {
+            0% { transform: scale(0.5); opacity: 1; }
+            100% { transform: translateY(-50px) scale(1.1); opacity: 0; }
+        }
+
+        /* 🛡️ PRIVACY PROTOCOL OVERLAY */
+        #privacy-portal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.98);
+            z-index: 20000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(30px);
+            font-family: 'Space Grotesk';
+            padding: 5%;
+        }
+
+        .privacy-dossier {
+            width: 100%; max-width: 800px;
+            color: #888;
+            max-height: 80vh;
+            overflow-y: auto;
+            text-align: left;
+        }
+
+        .privacy-dossier h2 { font-family: 'Syncopate'; color: var(--void-txt); margin-bottom: 40px; font-size: 24px; }
+        .privacy-point { border-bottom: 1px solid #111; padding: 20px 0; }
+        .privacy-point b { color: var(--neon-emerald); font-family: 'Syncopate'; font-size: 10px; display: block; margin-bottom: 5px; }
+
+        /* 🌪 TORMENTOR GRID (MODIFIED FOR BUBBLE FEEDBACK) */
+        .tormentor-section {
+            padding: 150px 5%;
+            background: #000;
+            text-align: center;
+        }
+
+        .tormentor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 80px;
+        }
+
+        .tormentor-card {
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: var(--transition-impact);
+            font-family: 'Syncopate';
+            font-size: 12px;
+        }
+
+        .tormentor-card:hover {
+            border-color: var(--neon-lava);
+            background: rgba(255, 77, 0, 0.05);
+            color: var(--neon-lava);
+        }
+
+        /* 🕒 LOSS CLOCK */
+        .loss-container {
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: left;
+        }
+
+        .loss-clock {
+            font-family: 'Syncopate';
+            font-weight: 900;
+            font-size: 42px;
+            color: var(--neon-lava);
+            letter-spacing: -2px;
+        }
+
+        /* 🟢 WHATSAPP FLOATING */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 5000;
+            background: #25D366;
+            color: #fff;
+            width: 60px; height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            transition: var(--transition-impact);
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1) rotate(10deg);
+        }
+
+        /* ☕ COFFEEWERK REWARDS */
+        .reward-section {
+            padding: 100px 5%;
+            background: linear-gradient(to bottom, #000, #1a1a1a);
+            border-top: 1px solid var(--accent-gold);
+            text-align: center;
+        }
+
+        .reward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .reward-card {
+            padding: 40px;
+            border: 1px solid rgba(238, 186, 125, 0.2);
+            position: relative;
+        }
+
+        .reward-card.gold {
+            border-color: var(--accent-gold);
+            background: rgba(238, 186, 125, 0.05);
+        }
+
+        .reward-card i {
+            color: var(--accent-gold);
+            width: 40px; height: 40px;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 60px; letter-spacing: -2px; padding: 60px 5%; }
+            .btn-void { font-size: 18px; padding: 20px; }
+            .whatsapp-float { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+        }
+
+        /* 📁 BRUTALIST FOOTER */
+        .void-footer {
+            padding: 100px 5% 50px;
+            background: #000;
+            border-top: 1px solid #111;
+            font-family: 'Space Grotesk';
+            font-size: 10px;
+            color: #444;
+            text-align: center;
+            letter-spacing: 1px;
+        }
+
+        .void-footer a { color: #888; text-decoration: none; }
+        .void-footer a:hover { color: #fff; }
+        .disclaimer-void { max-width: 600px; margin: 0 auto 40px; line-height: 1.8; color: #333; }
+        .source-tag { font-family: 'Syncopate'; color: #666; margin-bottom: 10px; }
+        /* ⚡ VOLT-SPARK PARTICLES */
+        .spark {
+            position: fixed;
+            pointer-events: none;
+            width: 2px; height: 10px;
+            background: var(--neon-blue);
+            box-shadow: 0 0 10px var(--neon-blue);
+            z-index: 20000;
+            opacity: 1;
+            transform: rotate(var(--r));
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .spark.lava { background: var(--neon-lava); box-shadow: 0 0 10px var(--neon-lava); }
+    </style>
+</head>
+<body onmousemove="updateMouse(event)">
+
+    <div class="market-ticker">
+        <div class="ticker-scroll">
+            <span class="ticker-item">COMMUNITY_SAVED: <b id="savings-ticker" style="color: var(--neon-emerald);">€ 42.910,24</b> <span class="up">▲_LIVE_RECOVERY</span></span>
+            <span class="ticker-item">EPEX SPOT (AT): <b>84.20 EUR/MWh</b> <span class="up">▲ +4.2%</span></span>
+            <span class="ticker-item">WIEN ENERGIE WINDFALL: <b>€ 244M</b> <span class="down">CRITICAL_PROFIT</span></span>
+            <span class="ticker-item">VERBUND MARGIN: <b>+210%</b> <span class="down">USER_OVERCHARGE</span></span>
+            <span class="ticker-item">EVN DIVIDEND: <b>€ 1.10</b> <span class="up">INVESTOR_WIN</span></span>
+            <span class="ticker-item">NETWORK FEE (AT): <b>+12.4%</b> <span class="down">SYS_TAX</span></span>
+        </div>
+    </div>
+
+    <div class="void-bg" id="bg"></div>
+    <div class="glitch-flash" id="flash"></div>
+
+    <div id="dossier-portal" style="z-index: 20000;">
+        <div class="dossier-file">
+            <div class="close-portal" onclick="document.getElementById('dossier-portal').style.display='none'">[CLOSE]</div>
+            <h2 id="dossier-name">AUTOPSY</h2>
+            <div class="dossier-row"><span class="label">PROFIT_INCREASE_2024</span> <span class="value" id="d-profit">+124%</span></div>
+            <div class="dossier-row"><span class="label">MARKET_CONTRAST</span> <span class="value" id="d-market">+320%</span></div>
+            <div class="dossier-row"><span class="label">USER_OVERPAYMENT</span> <span class="value" id="d-over">€ 42.10 / MO</span></div>
+            <div class="dossier-row" style="border:none;"><span class="label">REASON</span> <span class="value" id="d-truth">MONOPOLY EXPLOIT</span></div>
+            <div class="verdict-stamp" id="verdict">ABZOCKE</div>
+        </div>
+    </div>
+
+    <div id="privacy-portal">
+        <div class="privacy-dossier">
+            <div class="close-portal" onclick="document.getElementById('privacy-portal').style.display='none'">[X_CLOSE_FORTRESS]</div>
+            <h2>DATEN_SCHUTZ_PROTOKOLL (DSGVO)</h2>
+            <div class="privacy-point"><b>SERVER_LOCATION</b> Gehostet auf ISO-zertifizierten Servern in der EU (Wien/Frankfurt). Keine Übermittlung in Drittstaaten (USA).</div>
+            <div class="privacy-point"><b>BILL_AUTOPSY</b> Deine hochgeladenen Rechnungsdaten werden TLS-verschlüsselt verarbeitet und nach 30 Tagen automatisch aus dem aktiven System gelöscht.</div>
+            <div class="privacy-point"><b>NO_TRACKING</b> Wir nutzen keine Tracking-Cookies Dritter. Wir speichern dich nicht – wir retten dich vor hohen Preisen.</div>
+            <div class="privacy-point"><b>RIGHT_TO_VOID</b> Du hast jederzeit das Recht auf Auskunft, Löschung und Auszug deiner Daten gemäß DSGVO Kap. 3. Kontakt: datenschutz@stromre.at</div>
+            <div style="margin-top: 50px; font-size: 8px; color: #333;">ANTI_INFLATION_SECURITY_ALPHA_01 // 2026</div>
+        </div>
+    </div>
+
+    <div class="industrial-switch-plate reveal">
+        <div class="switch-label active" id="l-power">HIGH_VOLTAGE</div>
+        <div class="lever-track" id="energy-lock" onclick="toggleEnergy()">
+            <div class="lever-handle"></div>
+        </div>
+        <div class="switch-label" id="l-off">DISCONNECT</div>
+        <div class="caution-text">DANGER_UNIT_X1</div>
+    </div>
+
+    <div class="bubble-rain" id="bubble-void"></div>
+    <div class="energy-cable"></div>
+    <div class="bubble-stack" id="stack-view"></div>
+
+    <div id="overload-cta">
+        <h2 style="font-size: 82px; margin-bottom: 20px;">SYSTEM OVERLOAD</h2>
+        <p style="font-size: 20px; letter-spacing: 10px; margin-bottom: 50px;">ERTRINK NICHT IN DEINEN RECHNUNGEN.</p>
+        <button class="btn-void" style="width: auto; background: #000; color: var(--neon-lava); border: 2px solid #000;" onclick="location.href='#form'; document.getElementById('overload-cta').style.display = 'none';">JETZT WECHSELN</button>
+    </div>
+
+    <button class="mode-toggle" onclick="toggleMode()">CHANGE_REALITY</button>
+
+    <section class="void-hero">
+        <div class="data-stream">SYS_OPTIMIZATION_ALPHA_01 // 2026</div>
+        <h1>
+            STOPP den<br>
+            <span class="outline-text">Diebstahl</span>
+        </h1>
+    </section>
+
+    <section class="tormentor-section">
+        <h2 class="reveal">WER IST DEIN PEINIGER?</h2>
+        <div class="tormentor-grid">
+            <div class="tormentor-card reveal" onclick="shame('WIEN_ENERGIE')">WIEN_ENERGIE</div>
+            <div class="tormentor-card reveal" onclick="shame('EVN')">EVN</div>
+            <div class="tormentor-card reveal" onclick="shame('VERBUND')">VERBUND</div>
+            <div class="tormentor-card reveal" onclick="shame('TIWAG')">TIWAG</div>
+            <div class="tormentor-card reveal" onclick="shame('KELAG')">KELAG</div>
+            <div class="tormentor-card reveal" onclick="shame('SONSTIGE')">SONSTIGE</div>
+        </div>
+        <p id="shame-text" style="margin-top: 40px; font-family: Syncopate; color: var(--neon-lava); font-size: 12px; height: 20px;"></p>
+    </section>
+        <label style="font-family: 'Syncopate'; font-size: 12px; letter-spacing: 5px; color: #555;">VERBRAUCH (kWh)</label>
+        <input type="number" class="input-portal" id="consumption" value="3500" oninput="calculate()">
+
+        <div class="value-surge" id="total-val">€ 175</div>
+        <p style="font-family: 'Syncopate'; letter-spacing: 10px; color: #555;">JÄHRLICHE ERSPARNIS</p>
+
+        <div class="loss-container reveal">
+            <p style="font-family: 'Syncopate'; font-size: 10px; color: #444; margin-bottom: 10px;">BEREITS VERBRANNT (WÄHREND DEINES BESUCHS):</p>
+            <div class="loss-clock" id="loss-clock">€ 0.00000</div>
+        </div>
+
+        <div class="scanner-trigger" id="scanner" onclick="triggerFileInput()">
+            <div class="scan-beam"></div>
+            <div style="font-family: Syncopate; font-weight: 900; font-size: 20px;">RECHNUNG HOCHLADEN (OPTIONAL)</div>
+            <p style="letter-spacing: 1px; color: #777; margin-top: 10px;" id="scan-status">PDF ODER FOTO DES "STUMMEN DIEBS"</p>
+        </div>
+    </section>
+
+    <form action="https://formspree.io/f/mqakozze" method="POST" id="switch-form">
+        <section class="onboarding-void" id="form">
+            <div class="chat-line reveal active">DEIN NAME?</div>
+            <input type="text" name="name" class="input-portal reveal active" placeholder="NAME" required>
+            
+            <div class="chat-line reveal">DATEI ODER WHATSAPP?</div>
+            <p style="color: #666; margin-bottom: 80px; font-family: Syncopate; font-size: 10px; letter-spacing: 2px;">WIR ÜBERNEHMEN ALLES.</p>
+            
+            <div class="chat-line reveal">DEINE E-MAIL?</div>
+            <input type="email" name="_replyto" class="input-portal reveal" placeholder="E-MAIL" required>
+            
+            <div class="chat-line reveal">DEINE NUMMER?</div>
+            <input type="tel" name="phone" class="input-portal reveal" placeholder="TELEFON" required>
+
+            <button type="submit" class="btn-void reveal">ERSPARNIS SICHERN</button>
+            
+            <!-- Real File Input (Hidden) -->
+            <input type="file" name="bill_attachment" id="real-file-input" style="display: none;" onchange="handleFileChange(event)">
+        </section>
+
+        <!-- Hidden Data -->
+        <input type="hidden" name="consumption" id="hidden-consumption" value="3500">
+        <input type="hidden" name="savings" id="hidden-savings" value="175">
+    </form>
+
+    <!-- ☕ COFFEEWERK REWARDS -->
+    <section class="reward-section">
+        <h2 class="reveal">Caffeine for Savings.</h2>
+        <p class="reveal" style="color: #777;">Sparen macht wach. Empfiehl uns weiter und hol dir deinen Bonus ab.</p>
+        
+        <div class="reward-grid">
+            <div class="reward-card reveal">
+                <i data-lucide="coffee"></i>
+                <h3>1 EMPFEHLUNG</h3>
+                <p style="font-size: 12px; color: #555; margin-top: 10px;">Ein Gratis-Espresso oder Filterkaffee bei <b>coffeewerk.at</b></p>
+            </div>
+            <div class="reward-card gold reveal">
+                <i data-lucide="crown"></i>
+                <h3>10 EMPFEHLUNGEN</h3>
+                <p style="font-size: 12px; color: #555; margin-top: 10px;">Die <b>GOLDEN BEAN</b> Box: Premium Kaffee-Auswahl + VIP Strom-Monitoring.</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 60px;">
+            <button class="btn-void reveal" style="background: #25D366; color: #fff;" onclick="shareOnWhatsApp()">JETZT AUF WHATSAPP EMPFEHLEN</button>
+        </div>
+    </section>
+
+    <footer class="void-footer">
+        <div class="source-tag reveal">SYSTEM_RELIABILITY_V.2.1</div>
+        <p class="disclaimer-void reveal">
+            Alle Berechnungen sind Schätzungen basierend auf öffentlich zugänglichen Marktdaten der <b>E-Control</b>, des <b>VKI</b> und der <b>EPEX Spot</b> Börse (Stand 2024). Die tatsächliche Ersparnis hängt von deinem individuellen Lastprofil und den spezifischen Vertragsdetails deines aktuellen Anbieters ab.
+        </p>
+        <div class="reveal" style="color: #666; letter-spacing: 5px; font-family: Syncopate; font-weight: 900;">
+            © 2026 STROMRE - DIE ANTI-INFLATIONSEINHEIT
+        </div>
+        <div style="margin-top: 40px;">
+            <a href="#">IMPRESSUM</a> // <a href="javascript:void(0)" onclick="document.getElementById('privacy-portal').style.display='flex'">DATENSCHUTZ</a> // <a href="https://www.e-control.at">E-CONTROL.AT</a>
+        </div>
+    </footer>
+
+    <!-- 🟢 FLOATING WHATSAPP -->
+    <a href="https://wa.me/436601234567" class="whatsapp-float">
+        <i data-lucide="phone"></i>
+    </a>
+
+    <script>
+        lucide.createIcons();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function updateMouse(e) {
+            const bg = document.getElementById('bg');
+            bg.style.setProperty('--mx', e.clientX + 'px');
+            bg.style.setProperty('--my', e.clientY + 'px');
+            createSpark(e.clientX, e.clientY);
+        }
+
+        function createSpark(x, y, isLava = false) {
+            if (Math.random() > 0.3) return; // Particle density control
+            const s = document.createElement('div');
+            s.className = 'spark' + (isLava ? ' lava' : '');
+            s.style.left = x + 'px';
+            s.style.top = y + 'px';
+            s.style.setProperty('--r', (Math.random() * 360) + 'deg');
+            document.body.appendChild(s);
+            
+            const dx = (Math.random() - 0.5) * 100;
+            const dy = (Math.random() - 0.5) * 100;
+            
+            requestAnimationFrame(() => {
+                s.style.transform = `translate(${dx}px, ${dy}px) rotate(${Math.random()*360}deg) scale(0)`;
+                s.style.opacity = '0';
+            });
+            
+            setTimeout(() => s.remove(), 400);
+        }
+
+        function calculate() {
+            const consumption = document.getElementById('consumption').value;
+            const total = Math.round(consumption * 0.05);
+            document.getElementById('total-val').innerText = '€ ' + total;
+            document.getElementById('hidden-consumption').value = consumption;
+            document.getElementById('hidden-savings').value = total;
+        }
+
+        setTimeout(() => {
+            calculate();
+            startGlobalClocks();
+        }, 500);
+
+        // Loss Clock & Community Counter
+        let totalLost = 0;
+        let commSaved = 42910.24;
+
+        function startGlobalClocks() {
+            setInterval(() => {
+                const consumption = document.getElementById('consumption').value;
+                const yearlyLoss = consumption * 0.15; // 0.15€ over market
+                const perMs = yearlyLoss / (365 * 24 * 60 * 60 * 1000);
+                totalLost += perMs;
+                document.getElementById('loss-clock').innerText = '€ ' + totalLost.toFixed(5);
+                
+                // Live Community Counter (FOMO)
+                if (Math.random() > 0.98) {
+                    commSaved += (Math.random() * 5);
+                    const el = document.getElementById('savings-ticker');
+                    if (el) el.innerText = '€ ' + commSaved.toLocaleString('de-AT', { minimumFractionDigits: 2 });
+                }
+            }, 10);
+        }
+
+        // Bubble Spawner Logic (Rapid-Flood 30vh)
+        const providers = [
+            { name: 'WIEN ENERGY', id: 'WIEN_ENERGIE', size: 120, speed: 2.2, color: '#ff3b30', rgb: '255, 59, 48' },
+            { name: 'EVN', id: 'EVN', size: 100, speed: 2, color: '#007aff', rgb: '0, 122, 255' },
+            { name: 'VERBUND', id: 'VERBUND', size: 150, speed: 2.5, color: '#ff9500', rgb: '255, 149, 0' },
+            { name: 'TIWAG', id: 'TIWAG', size: 80, speed: 1.8, color: '#5856d6', rgb: '88, 86, 214' },
+            { name: 'KELAG', id: 'KELAG', size: 90, speed: 1.8, color: '#4cd964', rgb: '76, 217, 100' },
+            { name: 'SALZBURG AG', id: 'SALZBURG', size: 100, speed: 2.1, color: '#ff2d55', rgb: '255, 45, 85' },
+            { name: 'BURGENLAND', id: 'BURGENLAND', size: 110, speed: 2.2, color: '#af52de', rgb: '175, 82, 222' },
+            { name: 'VKW', id: 'VKW', size: 120, speed: 2.3, color: '#34c759', rgb: '52, 199, 89' },
+            { name: 'LINZ AG', id: 'LINZ', size: 130, speed: 2.4, color: '#007aff', rgb: '0, 122, 255' },
+            { name: 'STEIERMARK', id: 'ESTMK', size: 110, speed: 2.2, color: '#ffcc00', rgb: '255, 204, 0' }
+        ];
+
+        let stackedCount = 0;
+        let stackLevel = 0;
+
+        let isRainStopped = false;
+        function toggleEnergy() {
+            isRainStopped = !isRainStopped;
+            const track = document.getElementById('energy-lock');
+            const bubbles = document.querySelectorAll('.bubble');
+            const lPower = document.getElementById('l-power');
+            const lOff = document.getElementById('l-off');
+            
+            if (isRainStopped) {
+                track.classList.add('stopped');
+                lPower.classList.remove('active');
+                lOff.classList.add('active');
+                bubbles.forEach(b => b.classList.add('frozen'));
+            } else {
+                track.classList.remove('stopped');
+                lPower.classList.add('active');
+                lOff.classList.remove('active');
+                
+                // 🔄 SYSTEM RESTART: Clear existing bubbles and reset game state
+                bubbles.forEach(b => {
+                    // Visual "Purge" Sparks
+                    createSpark(b.offsetLeft + b.offsetWidth/2, b.offsetTop + b.offsetHeight/2, true);
+                    b.remove();
+                });
+                
+                stackedCount = 0;
+                stackLevel = 0;
+                document.getElementById('stack-view').style.height = '0';
+                activeStatus = 'safe';
+                document.getElementById('overload-cta').style.display = 'none';
+            }
+        }
+
+        function spawnBubble() {
+            if (activeStatus === 'drowning' || isRainStopped) return;
+            
+            const p = providers[Math.floor(Math.random() * providers.length)];
+            const b = document.createElement('div');
+            b.className = 'bubble';
+            b.innerHTML = p.name;
+            b.style.setProperty('--x', Math.random() * 90 + '%');
+            b.style.setProperty('--size', (p.size / 2) + 'px'); // Smaller size for rapid flood
+            b.style.setProperty('--dur', p.speed + 's');
+            b.style.setProperty('--b-color', p.color);
+            b.style.setProperty('--b-rgb', p.rgb);
+            b.style.setProperty('--rot', (Math.random() * 30 - 15) + 'deg');
+            
+            // Compounding in the TOP 30vh
+            let landLevel = stackLevel + (Math.random() * 20);
+            b.style.setProperty('--land', landLevel + 'px');
+            
+            // Grab Mechanism
+            b.onmousedown = (e) => startDrag(e, b, p.id);
+            b.ontouchstart = (e) => startDrag(e.touches[0], b, p.id);
+            
+            document.getElementById('bubble-void').appendChild(b);
+            
+            // Physics: When landing, increase global stack floor in top 30vh
+            setTimeout(() => {
+                if (b.parentNode && !b.classList.contains('bursting') && !b.classList.contains('dragging')) {
+                    b.classList.add('landed');
+                    stackedCount++;
+                    // Extremely fast compounding
+                    if (stackedCount % 3 === 0) {
+                        stackLevel += 30; 
+                        document.getElementById('stack-view').style.height = stackLevel + 'px';
+                    }
+                    if (stackLevel > (window.innerHeight * 0.25)) triggerOverload();
+                }
+            }, p.speed * 1000);
+        }
+
+        let currentDrag = null;
+        function startDrag(e, el, id) {
+            e.preventDefault();
+            currentDrag = { el, id, offset: { x: el.offsetWidth/2, y: el.offsetHeight/2 } };
+            el.classList.add('dragging');
+            el.style.position = 'fixed';
+            updateDragPosition(e);
+        }
+
+        function updateDragPosition(e) {
+            if (!currentDrag) return;
+            currentDrag.el.style.left = (e.clientX - currentDrag.offset.x) + 'px';
+            currentDrag.el.style.top = (e.clientY - currentDrag.offset.y) + 'px';
+        }
+
+        window.onmousemove = (e) => updateDragPosition(e);
+        window.ontouchmove = (e) => updateDragPosition(e.touches[0]);
+
+        window.onmouseup = window.ontouchend = (e) => {
+            if (currentDrag) {
+                const { el, id } = currentDrag;
+                const lastPos = { clientX: parseInt(el.style.left) + el.offsetWidth/2, clientY: parseInt(el.style.top) + el.offsetHeight/2 };
+                currentDrag = null;
+                el.classList.remove('dragging');
+                burst(el, id, lastPos);
+            }
+        };
+
+        let activeStatus = 'safe';
+        let spawnerInterval = setInterval(spawnBubble, 400); // 2.5 bubbles per second
+
+        function triggerOverload() {
+            activeStatus = 'drowning';
+            document.getElementById('overload-cta').style.display = 'flex';
+        }
+
+        // Shaming & Burst Logic
+        function burst(el, provider, event) {
+            const flash = document.getElementById('flash');
+            flash.style.opacity = '0.2';
+            el.classList.add('bursting');
+            
+            // Trigger Massive Spark Explosion
+            for(let i=0; i<15; i++) createSpark(event.clientX, event.clientY, true);
+            
+            // Creative: DATA SHREDDING (Bleeding Currencies)
+            for(let i=0; i<8; i++) {
+                const shred = document.createElement('div');
+                shred.className = 'spark';
+                shred.style.left = event.clientX + 'px';
+                shred.style.top = event.clientY + 'px';
+                shred.innerText = Math.random() > 0.5 ? '€' : '%';
+                shred.style.width = 'auto'; shred.style.height = 'auto';
+                shred.style.fontSize = '12px'; shred.style.fontFamily = 'Syncopate';
+                shred.style.background = 'none'; shred.style.boxShadow = 'none';
+                shred.style.color = 'var(--neon-lava)';
+                document.body.appendChild(shred);
+                
+                const dx = (Math.random() - 0.5) * 200;
+                const dy = Math.random() * 200;
+                shred.animate([
+                    { transform: 'translate(0,0) rotate(0deg)', opacity: 1 },
+                    { transform: `translate(${dx}px, ${dy}px) rotate(${Math.random()*720}deg)`, opacity: 0 }
+                ], { duration: 1000, easing: 'ease-out' }).onfinish = () => shred.remove();
+            }
+
+            // Reduce Stack Level
+            stackedCount = Math.max(0, stackedCount - 1);
+            if (stackedCount % 5 === 0 && stackLevel > 0) {
+                stackLevel -= 60;
+                document.getElementById('stack-view').style.height = stackLevel + 'px';
+            }
+
+            const msg = document.createElement('div');
+            msg.className = 'shatter-msg';
+            msg.style.left = event.clientX + 'px';
+            msg.style.top = event.clientY + 'px';
+            msg.innerText = getShameMsg(provider);
+            document.body.appendChild(msg);
+            
+            el.remove(); // Kill the bubble
+            setTimeout(() => { flash.style.opacity = '0'; msg.remove(); shame(provider); }, 300);
+        }
+
+        function getShameMsg(id) {
+            const msgs = ["SYSTEM_BREACH", "PROFIT_SHREDDED", "MONOPOLY_LOST", "TRUTH_EXPOSED", "GUT_GEMACHT"];
+            return msgs[Math.floor(Math.random() * msgs.length)];
+        }
+
+        function shame(provider) {
+            const data = {
+                'WIEN_ENERGIE': { name: 'WIEN_ENERGIE', profit: '+128%', over: '€ 52.40', truth: 'URBAN_MARKET_LOCK' },
+                'EVN': { name: 'EVN', profit: '+94%', over: '€ 48.10', truth: 'PROGNOSE_WINDFALL' },
+                'VERBUND': { name: 'VERBUND', profit: '+210%', over: '€ 64.90', truth: 'HYDRAULIC_PROFIT' },
+                'TIWAG': { name: 'TIWAG', profit: '+140%', over: '€ 38.20', truth: 'ALPINE_EXPLOIT' },
+                'KELAG': { name: 'KELAG', profit: '+112%', over: '€ 41.50', truth: 'GREEN_WASHING_COST' },
+                'SALZBURG': { name: 'SALZBURG AG', profit: '+105%', over: '€ 44.00', truth: 'REGIONAL_MONOPOLY' },
+                'LINZ': { name: 'LINZ AG', profit: '+88%', over: '€ 39.10', truth: 'CITY_INFRA_TAX' },
+                'ESTMK': { name: 'E_STEIERMARK', profit: '+118%', over: '€ 46.80', truth: 'ENERGY_TRANSITION_TAX' },
+                'BURGENLAND': { name: 'E_BURGENLAND', profit: '+132%', over: '€ 51.00', truth: 'WIND_POWER_PREMIUM' },
+                'VKW': { name: 'VKW_VBG', profit: '+156%', over: '€ 55.40', truth: 'MOUNTAIN_ENERGY_DIVIDEND' },
+                'SONSTIGE': { name: 'OTHER_PROVIDER', profit: '+120%', over: '€ 43.50', truth: 'MARKET_AVG_OVERCHARGE' }
+            };
+
+            const p = data[provider] || data['SONSTIGE'];
+            document.getElementById('dossier-name').innerText = p.name;
+            document.getElementById('d-profit').innerText = p.profit;
+            document.getElementById('d-over').innerText = p.over + ' / MO';
+            document.getElementById('d-truth').innerText = p.truth;
+            
+            document.getElementById('dossier-portal').style.display = 'flex';
+            document.getElementById('verdict').style.opacity = '0';
+            
+            setTimeout(() => {
+                document.getElementById('verdict').style.opacity = '1';
+                document.getElementById('verdict').style.transform = 'rotate(-15deg) scale(1.1)';
+            }, 800);
+        }
+
+        function toggleMode() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.mode-toggle');
+            if (btn) btn.innerText = document.body.classList.contains('light-mode') ? 'VOID_MODE' : 'LIGHT_MODE';
+        }
+
+        function triggerFileInput() {
+            document.getElementById('real-file-input').click();
+        }
+
+        function handleFileChange(event) {
+            const file = event.target.files[0];
+            if (file) {
+                document.getElementById('scan-status').innerText = 'DATEI BEREIT: ' + file.name;
+                document.getElementById('scan-status').style.color = 'var(--neon-emerald)';
+                startScan(); // Trigger the visual glitch/scan effect
+            }
+        }
+
+        function startScan() {
+            const scanner = document.getElementById('scanner');
+            const flash = document.getElementById('flash');
+            scanner.classList.add('scan-active');
+            
+            setTimeout(() => {
+                scanner.classList.remove('scan-active');
+                flash.style.opacity = '1';
+                setTimeout(() => {
+                    flash.style.opacity = '0';
+                    flash.style.transition = 'opacity 0.2s';
+                    // Simulation of data extraction
+                    document.getElementById('consumption').value = 7200;
+                    calculate();
+                }, 100);
+            }, 3000);
+        }
+
+        function shareOnWhatsApp() {
+            const savings = document.getElementById('total-val').innerText;
+            const text = encodeURIComponent(`Hey! Ich habe gerade mit StromRe ${savings} pro Jahr gespart. Schau mal rein, ob du auch zu viel zahlst: ${window.location.href} ⚡🦾`);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+    </script>
+</body>
+</html>

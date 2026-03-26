@@ -1,0 +1,219 @@
+/* 
+  Tesla Masterpiece - BRUTALIST EDITION
+  Axe approach: No boxes. No safety. Just power.
+*/
+
+:root {
+  --neon-cyan: #00f2ff;
+  --neon-orange: #ff9500;
+  --bg-dark: #050608;
+  --transition-impact: 0.1s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background-color: #000;
+  color: #fff;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ⚡ THE AXE: Screen Shake Effect */
+.screen-shake {
+  animation: axe-shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes axe-shake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+.main-canvas {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+/* ⛓ BRUTALIST NAV (No Borders, Raw Text) */
+.brutalist-nav {
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  z-index: 2000;
+}
+
+.nav-item {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.3);
+  font-size: 32px;
+  font-weight: 900;
+  cursor: pointer;
+  text-align: left;
+  transition: var(--transition-impact);
+}
+
+.nav-item:hover {
+  color: #fff;
+  padding-left: 20px;
+  text-shadow: 0 0 20px var(--neon-cyan);
+}
+
+/* ⚡ MASTER CONTROL (The Lever is the only box) */
+.master-control-zone {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+
+.steampunk-lever-container {
+  width: 120px;
+  height: 250px;
+  background: #1a1b1e;
+  border-left: 5px solid #2a2b2e;
+  position: relative;
+  cursor: pointer;
+  box-shadow: 20px 20px 60px rgba(0,0,0,0.8);
+}
+
+.lever-track {
+  width: 20px;
+  height: 180px;
+  background: #000;
+  margin: 35px auto;
+  border-radius: 10px;
+  position: relative;
+}
+
+.lever-handle {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 100px;
+  transition: top 0.2s;
+  display: flex;
+  flex-direction: column;
+}
+
+.handle-copper {
+  width: 15px; height: 70px;
+  background: linear-gradient(to right, #a57c5b, #eeba7d);
+  align-self: center;
+}
+
+.handle-ivory {
+  width: 40px; height: 40px;
+  background: #fdf5e6;
+  border-radius: 50%;
+}
+
+.control-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: var(--neon-orange);
+}
+
+/* 📊 FLOATING DATA (No Cards) */
+.brutalist-dashboard {
+  position: absolute;
+  bottom: 80px;
+  left: 80px;
+  z-index: 1000;
+}
+
+.data-point {
+  margin-bottom: 40px;
+}
+
+.label {
+  display: block;
+  font-size: 10px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 3px;
+  margin-bottom: 10px;
+}
+
+.minimal-input {
+  background: none;
+  border: none;
+  border-bottom: 2px solid rgba(255,255,255,0.1);
+  color: #fff;
+  font-size: 48px;
+  font-weight: 800;
+  width: 350px;
+  outline: none;
+  font-family: inherit;
+}
+
+.dynamic-value {
+  font-size: 64px;
+  font-weight: 900;
+  color: var(--neon-cyan);
+  text-shadow: 0 0 30px rgba(0, 242, 255, 0.4);
+}
+
+.minimal-graph {
+  width: 400px;
+  height: 100px;
+  margin-top: 20px;
+  opacity: 0.6;
+}
+
+/* HERO TEXT */
+.hero-overlay {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  pointer-events: none;
+}
+
+.hero-overlay h1 {
+  font-size: 120px;
+  letter-spacing: -5px;
+  line-height: 0.8;
+  margin-bottom: 10px;
+  background: linear-gradient(to bottom, #fff, #444);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LIGHTNING */
+.lightning-strike {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9000;
+}
+
+.is-analysing .minimal-graph {
+  animation: pulse 0.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
